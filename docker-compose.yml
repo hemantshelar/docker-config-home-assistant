@@ -1,0 +1,26 @@
+# Home Assistant Container - Docker Compose
+# Official documentation: https://www.home-assistant.io/installation/linux
+# Image: ghcr.io/home-assistant/home-assistant (official, trusted)
+
+services:
+  homeassistant:
+    container_name: homeassistant
+    image: ghcr.io/home-assistant/home-assistant:stable
+    volumes:
+      - ./config:/config
+      # Optional: for Linux - sync host timezone
+      # - /etc/localtime:/etc/localtime:ro
+      # Optional: for Linux Bluetooth - required for Bluetooth integration
+      # - /run/dbus:/run/dbus:ro
+    restart: unless-stopped
+    privileged: true
+    # Port mapping for cross-platform use (Windows, macOS)
+    ports:
+      - "8123:8123"
+    environment:
+      TZ: America/New_York  # Change to your timezone: https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
+
+# On Linux, you may prefer network_mode: host for better device discovery.
+# Replace 'ports' and add this instead:
+#   network_mode: host
+# Then access via http://<host-ip>:8123
