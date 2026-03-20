@@ -18,7 +18,7 @@ services:
     ports:
       - "8123:8123"
     environment:
-      TZ: America/New_York  # Change to your timezone: https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
+      TZ: Australia/Sydney
 
 # On Linux, you may prefer network_mode: host for better device discovery.
 # Replace 'ports' and add this instead:
